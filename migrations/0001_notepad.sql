@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS channels(id TEXT PRIMARY KEY,name TEXT NOT NULL UNIQUE,password TEXT,version INTEGER NOT NULL DEFAULT 1,owner TEXT);
+CREATE TABLE IF NOT EXISTS notes(id TEXT PRIMARY KEY,channel TEXT NOT NULL REFERENCES channels(id) ON DELETE CASCADE,title TEXT NOT NULL,body TEXT NOT NULL,version INTEGER NOT NULL DEFAULT 1,updated REAL NOT NULL,owner TEXT);
+CREATE INDEX IF NOT EXISTS notes_channel_updated ON notes(channel,updated DESC);
+CREATE TABLE IF NOT EXISTS api_sessions(token TEXT PRIMARY KEY,owner TEXT NOT NULL,admin INTEGER NOT NULL,csrf TEXT NOT NULL,expires INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS api_sessions_expiry ON api_sessions(expires);
+CREATE TABLE IF NOT EXISTS api_grants(token TEXT NOT NULL REFERENCES api_sessions(token) ON DELETE CASCADE,channel TEXT NOT NULL REFERENCES channels(id) ON DELETE CASCADE,version INTEGER NOT NULL,PRIMARY KEY(token,channel));
+CREATE INDEX IF NOT EXISTS api_grants_channel ON api_grants(channel);
+CREATE TABLE IF NOT EXISTS api_attempts(client TEXT NOT NULL,bucket INTEGER NOT NULL,n INTEGER NOT NULL,PRIMARY KEY(client,bucket));
+CREATE INDEX IF NOT EXISTS api_attempts_bucket ON api_attempts(bucket);
