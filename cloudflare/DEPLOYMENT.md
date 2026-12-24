@@ -1,6 +1,13 @@
-# Cloudflare Pages migration (staging only)
+# Cloudflare Pages deployment
 
 Existing frontend runs unchanged. The Pages Function uses the NOTEPAD_DB D1 binding and same-origin API; NOTEPAD_HOST must be the intended exact hostname. Use a Node-compatible date no earlier than 2026-08-04. The API rejects traffic on other hostnames, including a pages.dev alias when bound to a production host.
+
+
+## Hosted addresses
+
+Use `https://software.pcb-studios.com/notepad/` as a convenient browser entry point. It redirects to `https://notepad.pcb-studios.com/`, which remains the canonical application origin and API base. Preserve the existing `NOTEPAD_HOST=notepad.pcb-studios.com`, `NOTEPAD_DB` binding, cookie behavior, and access controls. Do not mount the authenticated application at the software site's shared origin: sibling software pages would otherwise share the browser security boundary with private notes and the admin API.
+
+## Testing and migration guidance
 
 Test locally: npm --prefix cloudflare/tests ci; npm --prefix cloudflare/tests test. Python's baseline unit tests can still run on the original app.
 

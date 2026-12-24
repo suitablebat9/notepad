@@ -2,6 +2,15 @@
 
 A simple dark-mode notepad for your Proxmox Linux container. Python 3.11+ and SQLite; no npm, Docker, or third-party Python packages required.
 
+## Hosted Notepad (Cloudflare Pages)
+
+- **Convenient entry:** [software.pcb-studios.com/notepad/](https://software.pcb-studios.com/notepad/)
+- **Canonical app:** [notepad.pcb-studios.com](https://notepad.pcb-studios.com/)
+
+The entry URL redirects to the dedicated Notepad origin. This is intentional: the private notes, authenticated admin API, and browser sessions remain isolated from public software sites. Bookmarks and API clients using the canonical address continue to work. Do not use the redirect URL as an API base URL.
+
+The hosted deployment uses Cloudflare Pages Functions and D1. See [deployment guidance](cloudflare/DEPLOYMENT.md). The self-hosted Python installation remains available below.
+
 ## What it does
 
 - Create channels and multiple plain-text notes per channel.
